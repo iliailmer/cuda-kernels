@@ -4,16 +4,21 @@
 
 // housekeeping
 typedef struct {
-  float *data;        // host
-  float *d_data;      // device
+  float *data;   // host
+  float *d_data; // device
+  std::size_t size;
   std::size_t *shape; // dims
   std::size_t rank;   // number of dimensions
+  std::size_t *strides;
 } Matrix;
 
 Matrix init_matrix(std::size_t *shape, std::size_t rank);
+void fill_matrix(Matrix &M);
 void free_matrix(Matrix m);
 
 // ops
-void vector_addition(Matrix *v1, Matrix *v2, Matrix *sum);
-void matrix_multiplication(Matrix *m1, Matrix *m2, Matrix *sum);
-void rgb_2_gray(Matrix *rgb, Matrix *gray);
+float dot_product(const Matrix &v1, const Matrix &v2);
+void addition(const Matrix &m1, const Matrix &m2, Matrix &sum);
+Matrix addition_2d(const Matrix &m1, const Matrix &m2);
+Matrix matmul_2d(const Matrix &m1, const Matrix &m2);
+Matrix rgb_2_gray(const Matrix &rgb);
