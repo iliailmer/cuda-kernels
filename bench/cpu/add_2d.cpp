@@ -4,7 +4,7 @@
 #include <cstddef>
 
 int main() {
-  std::size_t shape[] = {1000, 1000};
+  std::size_t shape[] = {10000, 10000};
   Matrix m1 = init_matrix(shape, 2);
   Matrix m2 = init_matrix(shape, 2);
   fill_matrix(m1);
