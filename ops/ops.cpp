@@ -67,7 +67,7 @@ void free_matrix(Matrix m) {
 
 // OPERATIONS
 
-void addition(const Matrix &M1, const Matrix &M2, Matrix &sum) {
+void addition_1d(const Matrix &M1, const Matrix &M2, Matrix &sum) {
   assert(M1.size == M2.size && "in vector_addition, must have same size");
   assert(M1.rank == M2.rank && "in vector_addition, must have same rank");
   for (int i = 0; i < M1.rank; i++) {
