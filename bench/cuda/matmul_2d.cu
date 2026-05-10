@@ -9,7 +9,7 @@
 int main() {
   cudaFree(0);
 
-  std::size_t shape[] = {1000, 1000};
+  std::size_t shape[] = {1024, 1024};
   Matrix m1 = init_matrix(shape, 2);
   Matrix m2 = init_matrix(shape, 2);
   Matrix prod = init_matrix(shape, 2);
