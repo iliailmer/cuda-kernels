@@ -112,6 +112,26 @@ Matrix addition_2d(const Matrix &M1, const Matrix &M2) {
   }
   return sum;
 }
+
+Matrix addition_3d(const Matrix &M1, const Matrix &M2) {
+  // TODO: needed for img.cpp: to build CPU's RGB2GRAY
+  assert(M1.size == M2.size && "in addition_2d, must have same size");
+  assert(M1.rank == M2.rank && "in addition_2d, must have same rank");
+  assert(M1.rank == 3 && "in addition_2d, must have same rank");
+  for (int i = 0; i < M1.rank; i++) {
+    assert(M1.shape[i] == M2.shape[i] &&
+           "in addition_2d, must have same shapes");
+  }
+  Matrix sum = init_matrix(M1.shape, M1.rank);
+  for (int i = 0; i < (int)sum.shape[0]; i++) {
+    for (int j = 0; j < (int)sum.shape[1]; j++) {
+      sum.data[i * sum.strides[0] + j] =
+          M1.data[i * M1.strides[0] + j] + M2.data[i * M2.strides[0] + j];
+    }
+  }
+  return sum;
+}
+
 Matrix matmul_2d(const Matrix &M1, const Matrix &M2) {
   // NOTE: naive version
   assert(M1.rank == M2.rank && "in matmul_2d, must have same rank");

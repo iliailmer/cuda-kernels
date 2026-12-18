@@ -1,0 +1,75 @@
+#+TITLE: CUDA Kernels Learning Path (PMPP 4th ed., July 2026)
+#+DESCRIPTION: Follows PMPP chapter order. CPU reference implementation first, then CUDA port.
+#+NOTE: New edition arrives July 2026 — revisit structure then if chapters differ.
+
+* Workflow per kernel
+  1. Write CPU reference implementation
+  2. Verify correctness
+  3. Port to CUDA
+  4. Benchmark and compare
+
+* Chapter 3 — Multidimensional Grids and Data
+  Core mental model: grid/block/thread indexing, simple parallel maps.
+
+  - [X] Vector Addition (CPU)
+  - [x] Vector Addition (CUDA)
+  - [X] Matrix Addition (CPU)
+  - [x] Matrix Addition (CUDA)
+  - [ ] RGB to Grayscale (CPU + CUDA)
+  - [ ] Image Blur / box filter (CPU + CUDA)
+
+* Chapter 4 — Memory and Data Locality
+  Most important chapter. Understand before writing any kernel beyond ch3.
+
+  - [X] Naive Matrix Multiplication (CPU)
+  - [x] Naive Matrix Multiplication (CUDA, global memory only — measure FLOPS)
+  - [x] Tiled Matrix Multiplication (shared memory tiling)
+  - [x] Tiled MatMul — non-square matrices
+  - [ ] Tiled MatMul — bank conflict analysis (ch5 overlap)
+
+* Chapter 5 — Performance Considerations 
+  Memory coalescing, occupancy, warp divergence.
+
+  - [ ] Revisit tiled matmul: profile with Nsight, measure occupancy
+  - [ ] Coalesced vs uncoalesced access pattern comparison
+
+* Chapter 7 — Convolution
+  - [ ] 1D Convolution (CPU + CUDA, constant memory for mask)
+  - [ ] 2D Convolution (CPU + CUDA, tiled with shared memory)
+  - [ ] Compare against cuDNN reference
+
+* Chapter 8 — Stencil
+  - [ ] 1D Stencil (CPU + CUDA, halo cells / ghost elements)
+  - [ ] 3D Stencil
+
+* Chapter 9 — Parallel Histogram
+  - [ ] Histogram (CPU + CUDA, atomics, privatization)
+
+* Chapter 10 — Reduction
+  - [ ] Parallel Reduction / sum (tree reduction, warp divergence, multiple passes)
+
+* Chapter 11 — Prefix Sum / Scan
+  - [ ] Prefix Sum — Brent-Kung or Kogge-Stone (used in sampling and sorting)
+
+* Chapter 12 — Merge Sort
+  - [ ] Parallel Merge Sort
+
+* ML-Specific Kernels (post-book)
+  Apply everything above to actual ML primitives.
+
+  - [ ] Softmax (numerically stable; reduction + elementwise)
+  - [ ] ReLU / GELU / SiLU (elementwise activations)
+  - [ ] LayerNorm (two-pass reduction: mean then variance, then normalize)
+  - [ ] Batch Normalization
+  - [ ] Fused Multiply-Add / GEMM (register tiling + vectorized loads)
+  - [ ] Flash Attention (simplified) — online softmax + tiled QKV
+  - [ ] Half-precision MatMul (FP16/BF16 using ~__half~, tensor core concepts)
+  - [ ] Quantized MatMul (INT8, relevant to inference optimization)
+  - [ ] Sparse MatMul / SpMM (relevant to pruned networks)
+
+* Benchmarking Checklist
+  For every CUDA kernel, measure and record:
+
+  - [ ] GB/s vs device peak bandwidth
+  - [ ] TFLOPS vs device peak
+  - [ ] Compare against cuBLAS / cuDNN reference
